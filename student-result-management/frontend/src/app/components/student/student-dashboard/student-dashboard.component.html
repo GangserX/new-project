@@ -1,0 +1,40 @@
+<div class="student-dashboard">
+    <div class="header">
+        <h1>Student Dashboard</h1>
+        <button mat-raised-button color="warn" (click)="logout()">Logout</button>
+    </div>
+
+    <div class="dashboard-content">
+        <mat-grid-list cols="2" rowHeight="200px" gutterSize="20px">
+            <mat-grid-tile>
+                <mat-card class="dashboard-card">
+                    <mat-card-header>
+                        <mat-card-title>My Results</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div class="card-content">
+                            <mat-icon>grade</mat-icon>
+                            <h2>8</h2>
+                            <p>Available Results</p>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            </mat-grid-tile>
+
+            <mat-grid-tile>
+                <mat-card class="dashboard-card">
+                    <mat-card-header>
+                        <mat-card-title>Average Grade</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div class="card-content">
+                            <mat-icon>trending_up</mat-icon>
+                            <h2>A-</h2>
+                            <p>Current Average</p>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            </mat-grid-tile>
+        </mat-grid-list>
+    </div>
+</div>

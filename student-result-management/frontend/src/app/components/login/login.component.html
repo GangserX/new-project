@@ -1,0 +1,116 @@
+<div class="login-container">
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <!-- Login Form Card -->
+    <mat-card class="login-card">
+        <div class="login-header">
+            <div class="logo-section">
+                <mat-icon class="logo-icon">school</mat-icon>
+                <h1 class="app-title">Student Result Management</h1>
+                <p class="app-subtitle">Secure Login Portal</p>
+            </div>
+        </div>
+
+        <mat-card-content>
+            <!-- Login Form -->
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+
+                <!-- Email Field -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Email Address</mat-label>
+                    <input matInput type="email" formControlName="email" placeholder="Enter your email"
+                        autocomplete="email">
+                    <mat-icon matSuffix>email</mat-icon>
+                    <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+                        Email is required
+                    </mat-error>
+                    <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
+                        Please enter a valid email address
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Password Field -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Password</mat-label>
+                    <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password"
+                        placeholder="Enter your password" autocomplete="current-password">
+                    <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility()"
+                        [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hidePassword">
+                        <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                    </button>
+                    <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+                        Password is required
+                    </mat-error>
+                    <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">
+                        Password must be at least 6 characters long
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Remember Me Checkbox -->
+                <div class="login-options">
+                    <mat-checkbox formControlName="rememberMe" color="primary">
+                        Remember me
+                    </mat-checkbox>
+                    <a href="#" class="forgot-password-link" (click)="onForgotPassword($event)">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <!-- Error Message -->
+                <div *ngIf="errorMessage" class="error-message">
+                    <mat-icon>error</mat-icon>
+                    <span>{{ errorMessage }}</span>
+                </div>
+
+                <!-- Success Message -->
+                <div *ngIf="successMessage" class="success-message">
+                    <mat-icon>check_circle</mat-icon>
+                    <span>{{ successMessage }}</span>
+                </div>
+
+                <!-- Login Button -->
+                <button mat-raised-button color="primary" type="submit" class="login-button full-width"
+                    [disabled]="loginForm.invalid || isLoading">
+                    <span *ngIf="!isLoading">Sign In</span>
+                    <span *ngIf="isLoading" class="loading-content">
+                        <mat-spinner diameter="20" color="accent"></mat-spinner>
+                        Signing in...
+                    </span>
+                </button>
+            </form>
+        </mat-card-content>
+
+        <!-- Footer -->
+        <mat-card-footer class="login-footer">
+            <div class="role-info">
+                <h3>Demo Login Credentials</h3>
+                <div class="demo-credentials">
+                    <div class="credential-item">
+                        <mat-chip color="accent">Admin</mat-chip>
+                        <span>admin@example.com / admin123</span>
+                    </div>
+                    <div class="credential-item">
+                        <mat-chip color="primary">Teacher</mat-chip>
+                        <span>teacher@example.com / teacher123</span>
+                    </div>
+                    <div class="credential-item">
+                        <mat-chip color="warn">Student</mat-chip>
+                        <span>student@example.com / student123</span>
+                    </div>
+                </div>
+            </div>
+            <p class="copyright">
+                © 2025 Student Result Management System. All rights reserved.
+            </p>
+        </mat-card-footer>
+    </mat-card>
+</div>
